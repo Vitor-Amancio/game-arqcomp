@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>Forca</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="container_jogo">
+        <img src="ferrarilogo.png" alt="Ferrari Logo" style="width: 150px; display: block; margin: 0 auto 20px;">
+        <h1>Decifre o Hardware</h1>
+
+        <div class="tentativas">Tentativas restantes: <span id="chances_restantes">6</span></div>
+
+        <div class="caixa_dica">
+            <strong>Dica:</strong> <span id="texto_dica">Carregando dados...</span>
+        </div>
+
+        <div id="visor_palavra">_ _ _</div>
+
+        <div id="mensagem_status"></div>
+
+        <button id="btn_proximo" onclick="iniciarJogo()">Próxima Pergunta</button>
+
+        <div id="teclado"></div>
+    </div>
+
+    <script>
+        let bancoDePerguntas = [
+            { palavra: "CPU", dica: "É o “cérebro” do computador (ou microprocessador), responsável por realizar cálculos, processar instruções e controlar as operações." },
+            { palavra: "ULA", dica: "A Unidade Lógica e Aritmética é a parte da CPU que executa todas as operações de cálculos matemáticos e lógicos." },
+            { palavra: "REGISTRADORES", dica: "São pequenas e rápidas memórias locais dentro da CPU destinadas ao armazenamento de dados temporários e instruções em processamento." },
+            { palavra: "RAM", dica: "É temporária (arquivos em uso)." },
+            { palavra: "ROM", dica: "É permanente (BIOS)." },
+            { palavra: "EPROM", dica: "Junto com Flash, são variações não voláteis." },
+            { palavra: "FLASH", dica: "Junto com Eprom, são variações não voláteis." },
+            { palavra: "MEMORIA DE MASSA", dica: "Secundária/Massa oferece maior capacidade (HDDs/SSDs)." },
+            { palavra: "DMA", dica: "É o Acesso Direto à Memória, que permite que periféricos transfiram dados diretamente para a RAM sem depender da CPU, acelerando o sistema." },
+            { palavra: "CS", dica: "É o sinal elétrico responsável por habilitar ou desabilitar um componente específico conectado a um barramento compartilhado." },
+            { palavra: "ADRESS BUS", dica: "O Barramento de Endereços identifica o local exato onde o dado será lido/gravado." },
+            { palavra: "DATA BUS", dica: "O Barramento de Dados transporta as informações." },
+            { palavra: "I5", dica: "Processador da Intel que foi criado focado no custo-benefício." },
+            { palavra: "I7", dica: "Processador da Intel focado em entusiastas e alta performance." },
+            { palavra: "DUAL CORE", dica: "Indica a quantidade de núcleos físicos atuando em paralelo; tem 2 núcleos." },
+            { palavra: "QUAD CORE", dica: "Indica a quantidade de núcleos físicos atuando em paralelo; possui 4 núcleos." }
+        ];
+
+        let palavraAtual = "";
+        let letrasChutadas = [];
+        let quantidadeErros = 0;
+        let maximoDeErros = 6;
+
+        let perguntasRestantes = [];
+        for (let i = 0; i < bancoDePerguntas.length; i++) {
+            perguntasRestantes.push(bancoDePerguntas[i]);
+        }
+
+        function iniciarJogo() {
+            if (perguntasRestantes.length === 0) {
+                texto_dica.innerHTML = "Parabéns! Você decifrou todos os conceitos da lista.";
+                visor_palavra.innerHTML = "FIM DE JOGO";
+                teclado.innerHTML = "";
+                btn_proximo.style.display = "none";
+                return;
+            }
+
+            let indiceAleatorio = Math.floor(Math.random() * perguntasRestantes.length);
+            let perguntaSelecionada = perguntasRestantes.splice(indiceAleatorio, 1)[0];
+
+            palavraAtual = perguntaSelecionada.palavra;
+            texto_dica.innerHTML = perguntaSelecionada.dica;
+
+            letrasChutadas = [];
+            quantidadeErros = 0;
+
+            mensagem_status.innerHTML = "";
+            mensagem_status.className = "";
+            btn_proximo.style.display = "none";
+
+            atualizarVisorPalavra();
+            atualizarErros();
+            criarTeclado();
+        }
+
+        function atualizarVisorPalavra() {
+            let textoParaExibir = "";
+
+            for (let i = 0; i < palavraAtual.length; i++) {
+                let letra = palavraAtual[i];
+
+                if (letra === " ") {
+                    textoParaExibir += "  ";
+                } else if (letrasChutadas.includes(letra)) {
+                    textoParaExibir += letra + " ";
+                } else {
+                    textoParaExibir += "_ ";
+                }
+            }
+
+            visor_palavra.innerHTML = textoParaExibir;
+            verificarVitoria(textoParaExibir);
+        }
+
+        function atualizarErros() {
+            chances_restantes.innerHTML = maximoDeErros - quantidadeErros;
+        }
+
+        function lidarComChute(letraClicada, botaoClicado) {
+            letrasChutadas.push(letraClicada);
+
+            if (!palavraAtual.includes(letraClicada)) {
+                quantidadeErros++;
+                atualizarErros();
+            }
+
+            atualizarVisorPalavra();
+
+            botaoClicado.disabled = true;
+
+            if (quantidadeErros >= maximoDeErros) {
+                finalizarJogo(false);
+            }
+        }
+
+        function criarTeclado() {
+            teclado.innerHTML = "";
+            let caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+            for (let i = 0; i < caracteres.length; i++) {
+                let caractere = caracteres[i];
+                teclado.innerHTML += `<button class="tecla" onclick="lidarComChute('${caractere}', this)">${caractere}</button>`;
+            }
+        }
+
+        function verificarVitoria(textoParaExibir) {
+            if (!textoParaExibir.includes("_")) {
+                finalizarJogo(true);
+            }
+        }
+
+        function finalizarJogo(venceu) {
+            teclado.innerHTML = "";
+            btn_proximo.style.display = "block";
+
+            if (venceu) {
+                mensagem_status.innerHTML = "SISTEMA DESBLOQUEADO: Resposta Correta!";
+                mensagem_status.className = "vitoria";
+            } else {
+                mensagem_status.innerHTML = `ACESSO NEGADO. A resposta era: ${palavraAtual}`;
+                mensagem_status.className = "derrota";
+            }
+        }
+
+        iniciarJogo();
+    </script>
+</body>
+
+</html>

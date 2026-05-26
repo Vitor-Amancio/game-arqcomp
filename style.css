@@ -1,0 +1,127 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #ffcccc;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 800px;
+    padding: 20px;
+}
+
+h1 {
+    color: #e60000;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#container_jogo {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: none;
+    max-width: 700px;
+    width: 700px;
+    text-align: center;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.caixa_dica {
+    background-color: #fff5f5;
+    padding: 15px;
+    border-left: 4px solid #e60000;
+    margin-bottom: 25px;
+    font-size: 18px;
+    line-height: 25px;
+    color: #555;
+}
+
+#visor_palavra {
+    font-size: 40px;
+    letter-spacing: 15px;
+    margin: 30px 0px;
+    font-weight: bold;
+    color: #e60000;
+    min-height: 50px;
+}
+
+#teclado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.tecla {
+    background-color: #e60000;
+    border: none;
+    color: white;
+    padding: 12px 18px;
+    font-size: 19px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.tecla:hover:not(:disabled) {
+    background-color: #b30000;
+    transform: scale(1.05);
+}
+
+.tecla:disabled {
+    background-color: #e0e0e0;
+    color: #888;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+#mensagem_status {
+    font-size: 19px;
+    margin-top: 20px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+.vitoria {
+    color: #e60000;
+}
+
+.derrota {
+    color: #ff3333;
+}
+
+.tentativas {
+    color: #555;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+#btn_proximo {
+    display: none;
+    margin: 25px auto 0px auto;
+    padding: 10px 30px;
+    background-color: #e60000;
+    color: white;
+    border: none;
+    font-size: 19px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btn_proximo:hover {
+    background-color: #b30000;
+    transform: scale(1.05);
+}
